@@ -1,0 +1,12 @@
+{
+  "name": "Animation Render Studio",
+  "forwardPorts": [8765],
+  "portsAttributes": {
+    "8765": {
+      "label": "Antigravity VPS Web UI",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "bash setup_antigravity.sh",
+  "postStartCommand": "pgrep -f 'agy-server serve' >/dev/null || nohup agy-server serve --port 8765 --workspace-root \"$PWD\" --trusted-proxies \"0.0.0.0/0\" --disable-patch websocket-transport-default >/tmp/agy-server.log 2>&1 &"
+}
