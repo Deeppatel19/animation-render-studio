@@ -17,7 +17,7 @@ sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
   fonts-noto-unhinted \
   fonts-dejavu-core
 
-python3 -m pip install --no-cache-dir \
+PIP_BREAK_SYSTEM_PACKAGES=1 python3 -m pip install --no-cache-dir \
   edge-tts \
   moviepy \
   pillow \
@@ -28,19 +28,29 @@ python3 -m pip install --no-cache-dir \
   opencv-python-headless \
   google-genai
 
-curl -fsSL https://raw.githubusercontent.com/AFSlayer/antigravity-server/main/scripts/install.sh | bash -s -- \
-  --yes \
-  --no-service \
-  --port 8765 \
-  --password "AnimStudio2026!" \
-  --workspace-root "$PWD"
+WORK_DIR="$(mktemp -d)"
+trap 'rm -rf "$WORK_DIR"' EXIT
 
-printf '%s\n' "AnimStudio2026!" | agy-server passwd --stdin >/dev/null
+REPO="AFSlayer/antigravity-server"
+curl -fsSL "https://github.com/${REPO}/releases/latest/download/agy-server_linux_amd64.tar.gz" -o "$WORK_DIR/agy-server.tar.gz"
+tar -xzf "$WORK_DIR/agy-server.tar.gz" -C "$WORK_DIR"
+sudo install -d /usr/local/bin
+sudo install -m 0755 "$WORK_DIR/agy-server" /usr/local/bin/agy-server
+
+sudo install -d -o "$(id -un)" -g "$(id -gn)" /opt/agy-server
+/usr/local/bin/agy-server config \
+  --port 8765 \
+  --language-server /opt/agy-server/language_server \
+  --workspace-root "$PWD"
+/usr/local/bin/agy-server update --yes
+
+printf '%s\n' "AnimStudio2026!" | /usr/local/bin/agy-server passwd --stdin >/dev/null
 
 pkill -f 'agy-server serve' >/dev/null 2>&1 || true
-nohup agy-server serve \
+nohup /usr/local/bin/agy-server serve \
   --port 8765 \
   --workspace-root "$PWD" \
   --trusted-proxies "0.0.0.0/0" \
   --disable-patch websocket-transport-default \
-  >/tmp/agy-server.log 2>&1 &
+  </dev/null >/tmp/agy-server.log 2>&1 &
+disown || true
