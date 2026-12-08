@@ -51,6 +51,6 @@ nohup /usr/local/bin/agy-server serve \
   --port 8765 \
   --workspace-root "$PWD" \
   --trusted-proxies "0.0.0.0/0" \
-  --disable-patch websocket-transport-default \
+  --public-url "https://${CODESPACE_NAME}-8765.app.github.dev" \
   </dev/null >/tmp/agy-server.log 2>&1 &
 disown || true
