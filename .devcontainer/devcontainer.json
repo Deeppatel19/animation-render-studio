@@ -9,5 +9,5 @@
     }
   },
   "postCreateCommand": "bash setup_antigravity.sh",
-  "postStartCommand": "pkill -f '[a]gy-server serve' >/dev/null 2>&1 && sleep 1 || true; nohup /usr/local/bin/agy-server serve --port 8765 --workspace-root \"$PWD\" --trusted-proxies \"0.0.0.0/0\" --disable-patch websocket-transport-default </dev/null >/tmp/agy-server.log 2>&1 &"
+  "postStartCommand": "pkill -f '[a]gy-server serve' >/dev/null 2>&1 && sleep 1 || true; nohup /usr/local/bin/agy-server serve --port 8765 --workspace-root \"$PWD\" --trusted-proxies \"0.0.0.0/0\" --public-url \"https://${CODESPACE_NAME}-8765.app.github.dev\" </dev/null >/tmp/agy-server.log 2>&1 &"
 }
