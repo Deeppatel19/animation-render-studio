@@ -4,9 +4,10 @@
   "portsAttributes": {
     "8765": {
       "label": "Antigravity VPS Web UI",
-      "onAutoForward": "openBrowser"
+      "onAutoForward": "silent",
+      "visibility": "public"
     }
   },
   "postCreateCommand": "bash setup_antigravity.sh",
-  "postStartCommand": "pgrep -f 'agy-server serve' >/dev/null || nohup agy-server serve --port 8765 --workspace-root \"$PWD\" --trusted-proxies \"0.0.0.0/0\" --disable-patch websocket-transport-default >/tmp/agy-server.log 2>&1 &"
+  "postStartCommand": "pkill -f '[a]gy-server serve' >/dev/null 2>&1 && sleep 1 || true; nohup /usr/local/bin/agy-server serve --port 8765 --workspace-root \"$PWD\" --trusted-proxies \"0.0.0.0/0\" --disable-patch websocket-transport-default </dev/null >/tmp/agy-server.log 2>&1 &"
 }
