@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Edge-TTS 4-character vocals, 120 BPM procedural numpy BGM, and RMS lip-sync timeline."""
+"""Generate Edge-TTS 4-character vocals, 125 BPM procedural numpy BGM, and RMS lip-sync timeline."""
 
 import argparse
 import asyncio
@@ -78,8 +78,8 @@ def trim_silence(samples: np.ndarray, threshold: float = 0.01, pad_samples: int 
     return samples[i0:i1]
 
 
-def build_120bpm_bgm(total_sec: float, bpm: float = 120.0) -> np.ndarray:
-    """Synthesize a bright 120 BPM marimba/xylophone nursery-rhyme BGM in C major."""
+def build_bgm(total_sec: float, bpm: float = 125.0) -> np.ndarray:
+    """Synthesize a bright 125 BPM marimba/xylophone nursery-rhyme BGM in C major."""
     n = int(round(total_sec * SAMPLE_RATE))
     bgm = np.zeros(n, dtype=np.float32)
     beat_dur = 60.0 / bpm  # 0.50s per beat at 120 BPM
@@ -285,8 +285,8 @@ async def build_all_audio(data_path: str, out_dir: str, offline: bool) -> None:
             )
             cursor = p_end + gap
 
-    # Build 120 BPM BGM and apply gentle vocal ducking
-    bgm = build_120bpm_bgm(total_sec, bpm=bpm)
+    # Build 125 BPM BGM and apply gentle vocal ducking
+    bgm = build_bgm(total_sec, bpm=bpm)
     # Smooth vocal envelope for ducking (window ~ 0.08s)
     abs_v = np.abs(vocal_mix)
     win = int(0.08 * SAMPLE_RATE)
@@ -329,7 +329,7 @@ async def build_all_audio(data_path: str, out_dir: str, offline: bool) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate Edge-TTS 4-character audio + 120 BPM BGM.")
+    parser = argparse.ArgumentParser(description="Generate Edge-TTS 4-character audio + 125 BPM BGM.")
     parser.add_argument("--data", default="alphabet_data.json")
     parser.add_argument("--out-dir", default="output/audio")
     parser.add_argument("--offline-synth", action="store_true")

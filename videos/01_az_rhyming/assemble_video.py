@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 W, H = 1920, 1080
-HERO_COLORS = ["#FFE135", "#4ADE80", "#38BDF8", "#FB7185"]
+HERO_COLORS = ["#FFE135", "#4ADE80", "#38BDF8", "#FB7185", "#FB923C"]
 POP_SCALES = [0.85, 1.03, 1.12, 1.00]
 
 
@@ -129,7 +129,7 @@ def burn_chunk_captions(
     dec = subprocess.Popen(
         [
             "ffmpeg", "-loglevel", "error", "-i", src_mp4,
-            "-vf", f"scale={W}:{H}:flags=lanczos,tpad=stop_mode=clone:stop_duration=0.3,minterpolate=fps={fps}:mi_mode=blend",
+            "-vf", f"scale={W}:{H}:flags=lanczos,fps={fps}",
             "-t", f"{dur_sec:.4f}",
             "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1",
         ],
@@ -219,14 +219,14 @@ def verify_with_ffprobe(mp4_path: str) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Burn captions & HUD, concatenate 28 chunks, and verify output_az.mp4.")
+    parser = argparse.ArgumentParser(description="Burn captions & HUD, concatenate 28 chunks, and verify output_az_1080p.mp4.")
     parser.add_argument("--data", default=os.path.join(SCRIPT_DIR, "alphabet_data.json"))
     parser.add_argument("--timeline", default=os.path.join(SCRIPT_DIR, "output/audio/timeline.json"))
     parser.add_argument("--chunks-dir", default=os.path.join(SCRIPT_DIR, "output/chunks"))
     parser.add_argument("--cap-dir", default=os.path.join(SCRIPT_DIR, "output/captioned_chunks"))
     parser.add_argument("--master-audio", default=os.path.join(SCRIPT_DIR, "output/audio/master_audio.wav"))
     parser.add_argument("--scenes", default="", help="Optional comma-separated scene IDs to assemble (default: all 28)")
-    parser.add_argument("--out", default=os.path.join(SCRIPT_DIR, "output_az.mp4"))
+    parser.add_argument("--out", default=os.path.join(SCRIPT_DIR, "output_az_1080p.mp4"))
     args = parser.parse_args()
 
     with open(args.data, "r", encoding="utf-8") as f:

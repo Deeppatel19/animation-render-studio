@@ -5,7 +5,7 @@
     "fps": 24,
     "width": 1920,
     "height": 1080,
-    "bpm": 120.0,
+    "bpm": 125.0,
     "taa_render_samples": 16
   },
   "cast": {
@@ -60,7 +60,7 @@
       },
       "rig_colors": {
         "skin": "#F4C2A0",
-        "hair": "#2B1E1A",
+        "hair": "#3B2820",
         "eyes": "#3A2318",
         "dress": "#F07AA5",
         "polka_dots": "#FFFFFF",
@@ -83,7 +83,7 @@
         "feathers": "#F7D358",
         "belly": "#FCE78A",
         "beak_feet": "#EB8328",
-        "eyes": "#1B3B6F",
+        "eyes": "#2563A6",
         "cap_crown": "#D9433E",
         "cap_visor": "#3B6FA8"
       }
