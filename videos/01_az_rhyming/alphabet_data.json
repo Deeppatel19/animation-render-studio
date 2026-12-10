@@ -1,0 +1,888 @@
+{
+  "meta": {
+    "title": "Pip & Pop Songs: Learn A to Z",
+    "total_duration_sec": 236.0,
+    "fps": 24,
+    "width": 1920,
+    "height": 1080,
+    "bpm": 120.0,
+    "taa_render_samples": 16
+  },
+  "cast": {
+    "pop": {
+      "display_name": "Pop",
+      "role": "teacher",
+      "species": "teddy_bear_cub",
+      "voice": {
+        "engine": "edge-tts",
+        "voice_name": "en-US-GuyNeural",
+        "pitch": "-4Hz",
+        "rate": "+0%"
+      },
+      "rig_colors": {
+        "fur": "#C69367",
+        "muzzle": "#DFB895",
+        "nose": "#261B17",
+        "shirt": "#F4F1EA",
+        "overalls": "#5B84B1",
+        "cheeks": "#E9968A"
+      }
+    },
+    "boy": {
+      "display_name": "Leo",
+      "role": "student_left",
+      "species": "human_toddler_boy",
+      "voice": {
+        "engine": "edge-tts",
+        "voice_name": "en-US-AnaNeural",
+        "pitch": "+18Hz",
+        "rate": "+8%"
+      },
+      "rig_colors": {
+        "skin": "#F5C5A3",
+        "hair": "#6E4229",
+        "eyes": "#2F855A",
+        "shirt_a": "#FFFFFF",
+        "shirt_b": "#5897CE",
+        "overalls": "#EAB538",
+        "shoes": "#3B82C4"
+      }
+    },
+    "mia": {
+      "display_name": "Mia",
+      "role": "student_center",
+      "species": "human_toddler_girl",
+      "voice": {
+        "engine": "edge-tts",
+        "voice_name": "en-US-AnaNeural",
+        "pitch": "+24Hz",
+        "rate": "+10%"
+      },
+      "rig_colors": {
+        "skin": "#F4C2A0",
+        "hair": "#2B1E1A",
+        "eyes": "#3A2318",
+        "dress": "#F07AA5",
+        "polka_dots": "#FFFFFF",
+        "socks": "#FFFFFF",
+        "shoes": "#E55387",
+        "hair_ties": "#F4689A"
+      }
+    },
+    "pip": {
+      "display_name": "Pip",
+      "role": "student_right",
+      "species": "fluffy_yellow_chick",
+      "voice": {
+        "engine": "edge-tts",
+        "voice_name": "en-US-AnaNeural",
+        "pitch": "+30Hz",
+        "rate": "+12%"
+      },
+      "rig_colors": {
+        "feathers": "#F7D358",
+        "belly": "#FCE78A",
+        "beak_feet": "#EB8328",
+        "eyes": "#1B3B6F",
+        "cap_crown": "#D9433E",
+        "cap_visor": "#3B6FA8"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": 0,
+      "scene_key": "intro",
+      "chunk_filename": "seg_00.mp4",
+      "title": "Classroom Intro",
+      "start_sec": 0.0,
+      "end_sec": 12.0,
+      "duration_sec": 12.0,
+      "letter": "A-Z",
+      "hud": "A–Z",
+      "prop_id": "none",
+      "prop_count": 0,
+      "recipient": "all",
+      "cam": "wide_classroom",
+      "anim": "teacher_wave + student_raise_hand",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "Good morning, class! Today we're learning every letter from A to Z on our magic board!",
+          "hero_text": "GOOD MORNING CLASS!"
+        },
+        {
+          "speaker": "pop",
+          "text": "Are you ready?",
+          "hero_text": "ARE YOU READY?"
+        },
+        {
+          "speaker": "class",
+          "text": "Yes, Teacher Pop! Let's go!",
+          "hero_text": "YES TEACHER POP!"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "scene_key": "A",
+      "chunk_filename": "seg_01.mp4",
+      "title": "Letter A — Apple",
+      "start_sec": 12.0,
+      "end_sec": 20.0,
+      "duration_sec": 8.0,
+      "letter": "A",
+      "hud": "A",
+      "prop_id": "apple_red",
+      "prop_count": 3,
+      "recipient": "all",
+      "cam": "board_to_trio",
+      "anim": "pop_3_props + pretend_bite",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "A for Apple, shiny and red!",
+          "hero_text": "A FOR APPLE"
+        },
+        {
+          "speaker": "class",
+          "text": "An apple a day keeps the doctor away!",
+          "hero_text": "SHINY AND RED!"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "scene_key": "B",
+      "chunk_filename": "seg_02.mp4",
+      "title": "Letter B — Ball",
+      "start_sec": 20.0,
+      "end_sec": 28.0,
+      "duration_sec": 8.0,
+      "letter": "B",
+      "hud": "B",
+      "prop_id": "ball_striped",
+      "prop_count": 1,
+      "recipient": "boy",
+      "cam": "board_to_boy",
+      "anim": "prop_bounce + boy_dribble",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "B for Ball, bouncy and bright!",
+          "hero_text": "B FOR BALL"
+        },
+        {
+          "speaker": "boy",
+          "text": "A ball for a boy as a toy of delight!",
+          "hero_text": "BOUNCY AND BRIGHT!"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "scene_key": "C",
+      "chunk_filename": "seg_03.mp4",
+      "title": "Letter C — Cat",
+      "start_sec": 28.0,
+      "end_sec": 36.0,
+      "duration_sec": 8.0,
+      "letter": "C",
+      "hud": "C",
+      "prop_id": "cat_kitten",
+      "prop_count": 1,
+      "recipient": "girl",
+      "cam": "board_to_girl",
+      "anim": "kitten_stretch + girl_hug",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "C for Cat, fluffy and sweet!",
+          "hero_text": "C FOR CAT"
+        },
+        {
+          "speaker": "mia",
+          "text": "A cute little cat for Mia to greet!",
+          "hero_text": "FLUFFY AND SWEET!"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "scene_key": "D",
+      "chunk_filename": "seg_04.mp4",
+      "title": "Letter D — Drum",
+      "start_sec": 36.0,
+      "end_sec": 44.0,
+      "duration_sec": 8.0,
+      "letter": "D",
+      "hud": "D",
+      "prop_id": "toy_drum",
+      "prop_count": 1,
+      "recipient": "hen",
+      "cam": "board_to_hen",
+      "anim": "hen_wing_drum",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "D for Drum, round and loud!",
+          "hero_text": "D FOR DRUM"
+        },
+        {
+          "speaker": "pip",
+          "text": "A drum for Pip to play for the crowd!",
+          "hero_text": "ROUND AND LOUD!"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "scene_key": "E",
+      "chunk_filename": "seg_05.mp4",
+      "title": "Letter E — Elephant",
+      "start_sec": 44.0,
+      "end_sec": 52.0,
+      "duration_sec": 8.0,
+      "letter": "E",
+      "hud": "E",
+      "prop_id": "elephant_toy",
+      "prop_count": 3,
+      "recipient": "all",
+      "cam": "board_to_trio",
+      "anim": "student_stomp_sync",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "E for Elephant, big and gray!",
+          "hero_text": "E FOR ELEPHANT"
+        },
+        {
+          "speaker": "class",
+          "text": "Stomping its feet as we shout hooray!",
+          "hero_text": "SHOUT HOORAY!"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "scene_key": "F",
+      "chunk_filename": "seg_06.mp4",
+      "title": "Letter F — Fish",
+      "start_sec": 52.0,
+      "end_sec": 60.0,
+      "duration_sec": 8.0,
+      "letter": "F",
+      "hud": "F",
+      "prop_id": "fish_bowl",
+      "prop_count": 1,
+      "recipient": "boy",
+      "cam": "board_to_boy",
+      "anim": "fish_swim_loop",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "F for Fish, swimming in blue!",
+          "hero_text": "F FOR FISH"
+        },
+        {
+          "speaker": "boy",
+          "text": "Leo catches one in a bowl for you!",
+          "hero_text": "SWIMMING IN BLUE!"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "scene_key": "G",
+      "chunk_filename": "seg_07.mp4",
+      "title": "Letter G — Grapes",
+      "start_sec": 60.0,
+      "end_sec": 68.0,
+      "duration_sec": 8.0,
+      "letter": "G",
+      "hud": "G",
+      "prop_id": "grapes_bunch",
+      "prop_count": 3,
+      "recipient": "all",
+      "cam": "board_to_trio",
+      "anim": "student_bounce",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "G for Grapes, purple and sweet!",
+          "hero_text": "G FOR GRAPES"
+        },
+        {
+          "speaker": "class",
+          "text": "Yummy round grapes for everyone to eat!",
+          "hero_text": "PURPLE AND SWEET!"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "scene_key": "H",
+      "chunk_filename": "seg_08.mp4",
+      "title": "Letter H — Hat",
+      "start_sec": 68.0,
+      "end_sec": 76.0,
+      "duration_sec": 8.0,
+      "letter": "H",
+      "hud": "H",
+      "prop_id": "sun_hat_pink",
+      "prop_count": 1,
+      "recipient": "girl",
+      "cam": "board_to_girl",
+      "anim": "hat_land_wink",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "H for Hat, pretty and pink!",
+          "hero_text": "H FOR HAT"
+        },
+        {
+          "speaker": "mia",
+          "text": "Mia puts it on with a happy wink!",
+          "hero_text": "PRETTY AND PINK!"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "scene_key": "I",
+      "chunk_filename": "seg_09.mp4",
+      "title": "Letter I — Ice Cream",
+      "start_sec": 76.0,
+      "end_sec": 84.0,
+      "duration_sec": 8.0,
+      "letter": "I",
+      "hud": "I",
+      "prop_id": "ice_cream_cone",
+      "prop_count": 3,
+      "recipient": "all",
+      "cam": "board_to_trio",
+      "anim": "sway_happy",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "I for Ice Cream, cold and sweet!",
+          "hero_text": "I FOR ICE CREAM"
+        },
+        {
+          "speaker": "class",
+          "text": "A yummy big scoop for a sunny treat!",
+          "hero_text": "COLD AND SWEET!"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "scene_key": "J",
+      "chunk_filename": "seg_10.mp4",
+      "title": "Letter J — Jet",
+      "start_sec": 84.0,
+      "end_sec": 92.0,
+      "duration_sec": 8.0,
+      "letter": "J",
+      "hud": "J",
+      "prop_id": "toy_jet_red",
+      "prop_count": 1,
+      "recipient": "boy",
+      "cam": "board_to_boy",
+      "anim": "jet_spiral_swoop",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "J for Jet, zooming up high!",
+          "hero_text": "J FOR JET"
+        },
+        {
+          "speaker": "boy",
+          "text": "Leo flies a toy jet across the sky!",
+          "hero_text": "ZOOMING UP HIGH!"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "scene_key": "K",
+      "chunk_filename": "seg_11.mp4",
+      "title": "Letter K — Kite",
+      "start_sec": 92.0,
+      "end_sec": 100.0,
+      "duration_sec": 8.0,
+      "letter": "K",
+      "hud": "K",
+      "prop_id": "rainbow_kite",
+      "prop_count": 1,
+      "recipient": "hen",
+      "cam": "board_to_hen",
+      "anim": "kite_bob_wing",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "K for Kite, dancing in air!",
+          "hero_text": "K FOR KITE"
+        },
+        {
+          "speaker": "pip",
+          "text": "Pip flies a kite without a care!",
+          "hero_text": "DANCING IN AIR!"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "scene_key": "L",
+      "chunk_filename": "seg_12.mp4",
+      "title": "Letter L — Lion",
+      "start_sec": 100.0,
+      "end_sec": 108.0,
+      "duration_sec": 8.0,
+      "letter": "L",
+      "hud": "L",
+      "prop_id": "lion_plush",
+      "prop_count": 1,
+      "recipient": "boy",
+      "cam": "board_to_boy",
+      "anim": "playful_roar",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "L for Lion, with a golden mane!",
+          "hero_text": "L FOR LION"
+        },
+        {
+          "speaker": "boy",
+          "text": "Leo gives a gentle roar again!",
+          "hero_text": "GOLDEN MANE!"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "scene_key": "M",
+      "chunk_filename": "seg_13.mp4",
+      "title": "Letter M — Mango",
+      "start_sec": 108.0,
+      "end_sec": 116.0,
+      "duration_sec": 8.0,
+      "letter": "M",
+      "hud": "M",
+      "prop_id": "mango_gold",
+      "prop_count": 3,
+      "recipient": "all",
+      "cam": "board_to_trio",
+      "anim": "student_clap",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "M for Mango, juicy and gold!",
+          "hero_text": "M FOR MANGO"
+        },
+        {
+          "speaker": "class",
+          "text": "Sweetest yellow fruit that you can hold!",
+          "hero_text": "JUICY AND GOLD!"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "scene_key": "N",
+      "chunk_filename": "seg_14.mp4",
+      "title": "Letter N — Nest",
+      "start_sec": 116.0,
+      "end_sec": 124.0,
+      "duration_sec": 8.0,
+      "letter": "N",
+      "hud": "N",
+      "prop_id": "twig_nest",
+      "prop_count": 1,
+      "recipient": "hen",
+      "cam": "board_to_hen",
+      "anim": "hen_hop_in_nest",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "N for Nest, woven with care!",
+          "hero_text": "N FOR NEST"
+        },
+        {
+          "speaker": "pip",
+          "text": "A cozy little nest for Pip to share!",
+          "hero_text": "WOVEN WITH CARE!"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "scene_key": "O",
+      "chunk_filename": "seg_15.mp4",
+      "title": "Letter O — Orange",
+      "start_sec": 124.0,
+      "end_sec": 132.0,
+      "duration_sec": 8.0,
+      "letter": "O",
+      "hud": "O",
+      "prop_id": "orange_fruit",
+      "prop_count": 3,
+      "recipient": "all",
+      "cam": "board_to_trio",
+      "anim": "prop_spin_desk",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "O for Orange, round like the sun!",
+          "hero_text": "O FOR ORANGE"
+        },
+        {
+          "speaker": "class",
+          "text": "Peel it and share it, juicy and fun!",
+          "hero_text": "JUICY AND FUN!"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "scene_key": "P",
+      "chunk_filename": "seg_16.mp4",
+      "title": "Letter P — Pencil",
+      "start_sec": 132.0,
+      "end_sec": 140.0,
+      "duration_sec": 8.0,
+      "letter": "P",
+      "hud": "P",
+      "prop_id": "giant_pencil",
+      "prop_count": 1,
+      "recipient": "girl",
+      "cam": "board_to_girl",
+      "anim": "pencil_draw_stars",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "P for Pencil, sharp and bright!",
+          "hero_text": "P FOR PENCIL"
+        },
+        {
+          "speaker": "mia",
+          "text": "Mia draws stars in the morning light!",
+          "hero_text": "SHARP AND BRIGHT!"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "scene_key": "Q",
+      "chunk_filename": "seg_17.mp4",
+      "title": "Letter Q — Queen Crown",
+      "start_sec": 140.0,
+      "end_sec": 148.0,
+      "duration_sec": 8.0,
+      "letter": "Q",
+      "hud": "Q",
+      "prop_id": "gold_crown",
+      "prop_count": 1,
+      "recipient": "girl",
+      "cam": "board_to_girl",
+      "anim": "royal_wave",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "Q for Queen, with a sparkling crown!",
+          "hero_text": "Q FOR QUEEN"
+        },
+        {
+          "speaker": "mia",
+          "text": "Mia is the kindest queen in town!",
+          "hero_text": "SPARKLING CROWN!"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "scene_key": "R",
+      "chunk_filename": "seg_18.mp4",
+      "title": "Letter R — Robot",
+      "start_sec": 148.0,
+      "end_sec": 156.0,
+      "duration_sec": 8.0,
+      "letter": "R",
+      "hud": "R",
+      "prop_id": "toy_robot",
+      "prop_count": 1,
+      "recipient": "boy",
+      "cam": "board_to_boy",
+      "anim": "robot_dance_sync",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "R for Robot, beep-boop-bop!",
+          "hero_text": "R FOR ROBOT"
+        },
+        {
+          "speaker": "boy",
+          "text": "Leo makes the shiny robot hop!",
+          "hero_text": "BEEP BOOP BOP!"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "scene_key": "S",
+      "chunk_filename": "seg_19.mp4",
+      "title": "Letter S — Star",
+      "start_sec": 156.0,
+      "end_sec": 164.0,
+      "duration_sec": 8.0,
+      "letter": "S",
+      "hud": "S",
+      "prop_id": "gold_star",
+      "prop_count": 3,
+      "recipient": "all",
+      "cam": "board_to_trio",
+      "anim": "star_hover_spin",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "S for Star, twinkling bright!",
+          "hero_text": "S FOR STAR"
+        },
+        {
+          "speaker": "class",
+          "text": "Shining above us all through the night!",
+          "hero_text": "TWINKLING BRIGHT!"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "scene_key": "T",
+      "chunk_filename": "seg_20.mp4",
+      "title": "Letter T — Train",
+      "start_sec": 164.0,
+      "end_sec": 172.0,
+      "duration_sec": 8.0,
+      "letter": "T",
+      "hud": "T",
+      "prop_id": "red_train",
+      "prop_count": 1,
+      "recipient": "boy",
+      "cam": "board_to_boy",
+      "anim": "train_whistle_pull",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "T for Train, choo-choo-choo!",
+          "hero_text": "T FOR TRAIN"
+        },
+        {
+          "speaker": "boy",
+          "text": "Leo drives a red train right to you!",
+          "hero_text": "CHOO CHOO CHOO!"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "scene_key": "U",
+      "chunk_filename": "seg_21.mp4",
+      "title": "Letter U — Umbrella",
+      "start_sec": 172.0,
+      "end_sec": 180.0,
+      "duration_sec": 8.0,
+      "letter": "U",
+      "hud": "U",
+      "prop_id": "rainbow_umbrella",
+      "prop_count": 1,
+      "recipient": "girl",
+      "cam": "board_to_girl",
+      "anim": "umbrella_twirl",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "U for Umbrella, colorful and wide!",
+          "hero_text": "U FOR UMBRELLA"
+        },
+        {
+          "speaker": "mia",
+          "text": "Keeps Mia dry when it rains outside!",
+          "hero_text": "COLORFUL AND WIDE!"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "scene_key": "V",
+      "chunk_filename": "seg_22.mp4",
+      "title": "Letter V — Violin",
+      "start_sec": 180.0,
+      "end_sec": 188.0,
+      "duration_sec": 8.0,
+      "letter": "V",
+      "hud": "V",
+      "prop_id": "mini_violin",
+      "prop_count": 1,
+      "recipient": "hen",
+      "cam": "board_to_hen",
+      "anim": "violin_sway",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "V for Violin, sweet and clear!",
+          "hero_text": "V FOR VIOLIN"
+        },
+        {
+          "speaker": "pip",
+          "text": "Pip plays a melody we love to hear!",
+          "hero_text": "SWEET AND CLEAR!"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "scene_key": "W",
+      "chunk_filename": "seg_23.mp4",
+      "title": "Letter W — Watermelon",
+      "start_sec": 188.0,
+      "end_sec": 196.0,
+      "duration_sec": 8.0,
+      "letter": "W",
+      "hud": "W",
+      "prop_id": "watermelon_slice",
+      "prop_count": 3,
+      "recipient": "all",
+      "cam": "board_to_trio",
+      "anim": "student_cheer",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "W for Watermelon, green and red!",
+          "hero_text": "W FOR WATERMELON"
+        },
+        {
+          "speaker": "class",
+          "text": "Juicy summer slices for all to be fed!",
+          "hero_text": "GREEN AND RED!"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "scene_key": "X",
+      "chunk_filename": "seg_24.mp4",
+      "title": "Letter X — Xylophone",
+      "start_sec": 196.0,
+      "end_sec": 204.0,
+      "duration_sec": 8.0,
+      "letter": "X",
+      "hud": "X",
+      "prop_id": "rainbow_xylophone",
+      "prop_count": 1,
+      "recipient": "hen",
+      "cam": "board_to_hen",
+      "anim": "xylophone_tap",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "X for Xylophone, rainbow bars!",
+          "hero_text": "X FOR XYLOPHONE"
+        },
+        {
+          "speaker": "pip",
+          "text": "Pip taps a tune that reaches the stars!",
+          "hero_text": "RAINBOW BARS!"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "scene_key": "Y",
+      "chunk_filename": "seg_25.mp4",
+      "title": "Letter Y — Yo-Yo",
+      "start_sec": 204.0,
+      "end_sec": 212.0,
+      "duration_sec": 8.0,
+      "letter": "Y",
+      "hud": "Y",
+      "prop_id": "yoyo_toy",
+      "prop_count": 1,
+      "recipient": "boy",
+      "cam": "board_to_boy",
+      "anim": "yoyo_bounce",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "Y for Yo-Yo, spinning down and up!",
+          "hero_text": "Y FOR YO-YO"
+        },
+        {
+          "speaker": "boy",
+          "text": "Leo does a trick, never giving up!",
+          "hero_text": "DOWN AND UP!"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "scene_key": "Z",
+      "chunk_filename": "seg_26.mp4",
+      "title": "Letter Z — Zebra",
+      "start_sec": 212.0,
+      "end_sec": 220.0,
+      "duration_sec": 8.0,
+      "letter": "Z",
+      "hud": "Z",
+      "prop_id": "zebra_toy",
+      "prop_count": 3,
+      "recipient": "all",
+      "cam": "board_to_trio",
+      "anim": "gallop_bounce",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "Z for Zebra, black and white stripes!",
+          "hero_text": "Z FOR ZEBRA"
+        },
+        {
+          "speaker": "class",
+          "text": "Galloping happily, full of life!",
+          "hero_text": "BLACK AND WHITE!"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "scene_key": "finale",
+      "chunk_filename": "seg_27.mp4",
+      "title": "Grand Finale — A to Z Celebration",
+      "start_sec": 220.0,
+      "end_sec": 236.0,
+      "duration_sec": 16.0,
+      "letter": "A-Z",
+      "hud": "A–Z",
+      "prop_id": "az_letters_rain",
+      "prop_count": 26,
+      "recipient": "all",
+      "cam": "wide_pullback",
+      "anim": "group_jump_wave + confetti_az",
+      "phrases": [
+        {
+          "speaker": "pop",
+          "text": "From A for Apple to Z for Zebra, we learned them all today!",
+          "hero_text": "LEARNED THEM ALL!"
+        },
+        {
+          "speaker": "class",
+          "text": "A, B, C, D, E, F, G... all the way to X, Y, Z!",
+          "hero_text": "A B C TO X Y Z!"
+        },
+        {
+          "speaker": "all",
+          "text": "Hip-hip-hooray, we're smart and bright—see you next time, goodnight!",
+          "hero_text": "HIP HIP HOORAY!"
+        }
+      ]
+    }
+  ]
+}

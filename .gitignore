@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.mp4
+output/
+videos/*/output/
+videos/*/*.mp4
+.agy-uploads/

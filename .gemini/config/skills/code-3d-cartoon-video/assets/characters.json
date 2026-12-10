@@ -1,0 +1,137 @@
+{
+  "channel_name": "Pip & Pop Kids 3D",
+  "style": "Pixar-inspired stylized 3D toddler & cute animal cast with soft SSS skin/fur and vibrant pastel-primary outfits",
+  "cast": {
+    "mia": {
+      "display_name": "Mia",
+      "species": "human_toddler_girl",
+      "age": "4 years old",
+      "sheet": "assets/character_sheets/mia_sheet.png",
+      "poses_dir": "assets/poses/mia",
+      "voice": {
+        "engine": "edge-tts",
+        "voice_name": "en-US-AnaNeural",
+        "rate": "+0%",
+        "pitch": "+4Hz"
+      },
+      "rig_colors": {
+        "skin": "#F4C2A0",
+        "hair": "#3B2820",
+        "eyes": "#3A2318",
+        "dress": "#F07AA5",
+        "polka_dots": "#FFFFFF",
+        "socks": "#FFFFFF",
+        "shoes": "#E55387",
+        "hair_ties": "#F4689A"
+      },
+      "signature_features": [
+        "Twin high pigtails with pink hair ties",
+        "Pink short-sleeve A-line dress with white polka dots",
+        "White ankle socks and pink Mary Jane shoes"
+      ],
+      "grid_poses": [
+        ["front", "three_quarter_front_right", "side_right", "three_quarter_back_right"],
+        ["back", "three_quarter_back_left", "side_left", "three_quarter_front_left"],
+        ["high_angle", "low_angle", "waving", "walking"],
+        ["jumping", "expressive", "skipping", "playful"]
+      ]
+    },
+    "boy": {
+      "display_name": "Leo",
+      "species": "human_toddler_boy",
+      "age": "4 years old",
+      "sheet": "assets/character_sheets/boy_sheet.png",
+      "poses_dir": "assets/poses/boy",
+      "voice": {
+        "engine": "edge-tts",
+        "voice_name": "en-US-AnaNeural",
+        "rate": "+2%",
+        "pitch": "-4Hz"
+      },
+      "rig_colors": {
+        "skin": "#F5C5A3",
+        "hair": "#6E4229",
+        "eyes": "#2F855A",
+        "shirt_a": "#FFFFFF",
+        "shirt_b": "#5897CE",
+        "overalls": "#EAB538",
+        "shoes": "#3B82C4"
+      },
+      "signature_features": [
+        "Tousled wavy brown hair and bright green eyes",
+        "Blue-and-white horizontal striped t-shirt",
+        "Mustard-yellow overalls with front chest pocket and blue sneakers"
+      ],
+      "grid_poses": [
+        ["front", "three_quarter_front_right", "side_right", "three_quarter_back_right"],
+        ["back", "three_quarter_back_left", "side_left", "three_quarter_front_left"],
+        ["high_angle", "low_angle", "waving", "walking"],
+        ["jumping", "expressive", "curious", "running"]
+      ]
+    },
+    "pop": {
+      "display_name": "Pop",
+      "species": "teddy_bear_cub",
+      "age": "toddler_animal",
+      "sheet": "assets/character_sheets/pop_sheet.png",
+      "poses_dir": "assets/poses/pop",
+      "voice": {
+        "engine": "edge-tts",
+        "voice_name": "en-US-AriaNeural",
+        "rate": "-4%",
+        "pitch": "-6Hz"
+      },
+      "rig_colors": {
+        "fur": "#C69367",
+        "muzzle": "#DFB895",
+        "nose": "#261B17",
+        "shirt": "#F4F1EA",
+        "overalls": "#5B84B1",
+        "cheeks": "#E9968A"
+      },
+      "signature_features": [
+        "Fluffy caramel-brown teddy bear cub with round ears and tail puff",
+        "Cream t-shirt under blue denim overalls",
+        "Rosy cheeks and dark button nose"
+      ],
+      "grid_poses": [
+        ["front", "three_quarter_front_right", "side_right", "three_quarter_back_right"],
+        ["back", "three_quarter_back_left", "side_left", "three_quarter_front_left"],
+        ["high_angle", "low_angle", "waving", "walking"],
+        ["jumping", "expressive", "curious", "sitting"]
+      ]
+    },
+    "pip": {
+      "display_name": "Pip",
+      "species": "fluffy_yellow_chick",
+      "age": "toddler_animal",
+      "sheet": "assets/character_sheets/pip_sheet.png",
+      "poses_dir": "assets/poses/pip",
+      "voice": {
+        "engine": "edge-tts",
+        "voice_name": "en-US-AnaNeural",
+        "rate": "+6%",
+        "pitch": "+12Hz"
+      },
+      "rig_colors": {
+        "feathers": "#F7D358",
+        "belly": "#FCE78A",
+        "beak_feet": "#EB8328",
+        "eyes": "#2563A6",
+        "cap_crown": "#D9433E",
+        "cap_visor": "#3B6FA8"
+      },
+      "signature_features": [
+        "Fluffy bright-yellow chick with big blue eyes",
+        "Red baseball cap with blue curved brim",
+        "Orange triangular beak and webbed feet"
+      ],
+      "grid_poses": [
+        ["front", "three_quarter_front_right", "side_right", "three_quarter_back_right"],
+        ["back", "three_quarter_back_left", "side_left", "three_quarter_front_left"],
+        ["high_angle", "low_angle", "waving", "walking"],
+        ["jumping", "expressive", "skipping", "playful"]
+      ]
+    }
+  }
+}

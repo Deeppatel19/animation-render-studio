@@ -1,0 +1,124 @@
+{
+  "title": "गाँव में चाऊमीन रोल वाला | Gaon Mein Chowmein Roll Wala | Hindi Kahaniya | 2D Cartoon Story",
+  "fps": 24,
+  "weather": "normal",
+  "food_type": "chowmein_roll",
+  "sign_text": "मोहन चाऊमीन रोल वाला",
+  "characters": {
+    "narrator": {
+      "role": "narrator"
+    },
+    "mohan": {
+      "role": "vendor",
+      "shirt_color": "#FF1E7A",
+      "pant_color": "#F4F1EA",
+      "gamcha_color": "#FFFFFF"
+    },
+    "sumitra": {
+      "role": "wife",
+      "shirt_color": "#7B1FA2",
+      "pant_color": "#F5C400"
+    },
+    "customer1": {
+      "role": "customer",
+      "shirt_color": "#1E88E5",
+      "pant_color": "#263238"
+    },
+    "elder": {
+      "role": "elder",
+      "shirt_color": "#E91E63",
+      "pant_color": "#263238"
+    },
+    "inspector": {
+      "role": "police",
+      "shirt_color": "#7D6A43",
+      "pant_color": "#7D6A43"
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01_thela_opening",
+      "set": "food_cart_thela",
+      "weather": "normal",
+      "sign_text": "मोहन चाऊमीन रोल वाला",
+      "shots": [
+        {
+          "id": "shot_01_wide",
+          "camera": "wide",
+          "food_type": "chowmein_roll",
+          "actors": {
+            "mohan": { "pos": [380, 620], "scale": 1.0, "pose": "cook_flip" },
+            "customer1": { "pos": [890, 635], "scale": 1.0, "flip": true, "pose": "idle" }
+          },
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text": "सूरजपुर गाँव में मोहन अपने छोटे से ठेले पर गरमा-गरम चाऊमीन रोल बेचता था।",
+              "pause_after": 0.35
+            }
+          ]
+        },
+        {
+          "id": "shot_02_food",
+          "camera": "food_insert",
+          "food_type": "chowmein_roll",
+          "actors": {
+            "mohan": { "pos": [380, 620], "scale": 1.0, "pose": "cook_flip" },
+            "customer1": { "pos": [890, 635], "scale": 1.0, "flip": true, "pose": "talk_gesture" }
+          },
+          "lines": [
+            {
+              "speaker": "mohan",
+              "text": "आइए भैया, तवे पर ताज़ा मसालेदार चाऊमीन रोल बन रहा है, एक बार खाएंगे तो बार-बार आएंगे!",
+              "pause_after": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_02_home_worry",
+      "set": "home_interior",
+      "weather": "normal",
+      "shots": [
+        {
+          "id": "shot_03_home",
+          "camera": "medium_two",
+          "actors": {
+            "sumitra": { "pos": [440, 625], "scale": 1.0, "pose": "plead" },
+            "mohan": { "pos": [830, 625], "scale": 1.0, "flip": true, "pose": "idle" }
+          },
+          "lines": [
+            {
+              "speaker": "sumitra",
+              "text": "सुनिए जी, गाँव के कुछ चालाक लोग रोज़ मुफ्त में रोल खाकर चले जाते हैं, ऐसे कैसे चलेगा?",
+              "pause_after": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_03_police_justice",
+      "set": "police_station",
+      "weather": "normal",
+      "shots": [
+        {
+          "id": "shot_04_police",
+          "camera": "medium_two",
+          "actors": {
+            "elder": { "pos": [360, 625], "scale": 1.0, "pose": "talk_gesture" },
+            "inspector": { "pos": [830, 560], "scale": 1.0, "flip": true, "pose": "idle" }
+          },
+          "lines": [
+            {
+              "speaker": "inspector",
+              "text": "चिंता मत करो, जिसने भी गरीब ठेले वाले के साथ बेईमानी की है, आज सबको सबक मिलेगा!",
+              "pause_after": 0.4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

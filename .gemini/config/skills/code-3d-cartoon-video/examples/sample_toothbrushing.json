@@ -1,0 +1,25 @@
+{
+  "title": "Brush Your Teeth with Mia, Leo, Pop & Pip!",
+  "fps": 24,
+  "bpm": 125.0,
+  "countdown_seconds": 120,
+  "cast": ["mia", "boy", "pop", "pip"],
+  "lines": [
+    {
+      "speaker": "mia",
+      "hero_text": "BRUSH YOUR TEETH!",
+      "text": "Brush, brush, brush your teeth, morning and at night!",
+      "pose": "waving",
+      "choreography": "brush_hop",
+      "pause_after": 0.3
+    },
+    {
+      "speaker": "pop",
+      "hero_text": "SHINY CLEAN & BRIGHT!",
+      "text": "Up and down and round and round, shiny, clean and bright!",
+      "pose": "jumping",
+      "choreography": "brush_hop",
+      "pause_after": 0.3
+    }
+  ]
+}
