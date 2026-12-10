@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Headless Blender 4.0+ BLENDER_EEVEE 1080p 3D renderer for Pip & Pop Learn A to Z."""
+"""Headless Blender 4.0+ CYCLES (CUDA GPU + OpenImageDenoise) 1080p 3D renderer for Pip & Pop Learn A to Z."""
 
 import argparse
 import json
@@ -8,6 +8,9 @@ import os
 import shutil
 import subprocess
 import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(line_buffering=True)
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
@@ -366,31 +369,52 @@ def build_sparkle_burst(col) -> list[bpy.types.Object]:
     return sparkles
 
 
-def enable_gpu_if_available() -> str:
-    """Enable GPU compute devices in Blender preferences when available (Colab T4/L4/A100)."""
-    try:
-        prefs = bpy.context.preferences.addons["cycles"].preferences
-        available_types = [item.identifier for item in prefs.bl_rna.properties["compute_device_type"].enum_items]
-        for backend in ("OPTIX", "CUDA", "HIP", "ONEAPI", "METAL"):
-            if backend in available_types:
-                prefs.compute_device_type = backend
-                prefs.get_devices()
-                gpu_names = []
-                for dev in prefs.devices:
-                    if dev.type != "CPU":
-                        dev.use = True
-                        gpu_names.append(dev.name)
-                if gpu_names:
-                    print(f"GPU enabled via {backend}: {', '.join(gpu_names)}")
-                    return backend
-    except Exception as exc:
-        print(f"GPU check skipped/CPU fallback: {exc}")
-    return "CPU"
+def configure_cycles_cuda(scene, samples: int) -> None:
+    """Configure CYCLES on NVIDIA CUDA GPU with OpenImageDenoise (falls back safely to CPU if no CUDA GPU)."""
+    scene.render.engine = "CYCLES"
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    avail_types = [item.identifier for item in prefs.bl_rna.properties["compute_device_type"].enum_items]
+
+    used_gpu = False
+    if "CUDA" in avail_types:
+        prefs.compute_device_type = "CUDA"
+        prefs.get_devices()
+        gpu_names = []
+        for dev in prefs.devices:
+            if dev.type == "CUDA":
+                dev.use = True
+                gpu_names.append(dev.name)
+            else:
+                dev.use = False
+        if gpu_names:
+            scene.cycles.device = "GPU"
+            used_gpu = True
+            print(f"CYCLES CUDA GPU enabled: {', '.join(gpu_names)}", flush=True)
+
+    if not used_gpu:
+        scene.cycles.device = "CPU"
+        print("CYCLES CUDA GPU not found in this environment; using CPU fallback.", flush=True)
+
+    scene.cycles.samples = samples
+    scene.cycles.use_adaptive_sampling = True
+    scene.cycles.adaptive_threshold = 0.03
+    scene.cycles.max_bounces = 4
+    scene.cycles.diffuse_bounces = 2
+    scene.cycles.glossy_bounces = 2
+    scene.cycles.transmission_bounces = 2
+    scene.cycles.volume_bounces = 0
+    scene.cycles.transparent_max_bounces = 4
+    scene.cycles.sample_clamp_indirect = 4.0
+
+    denoiser_items = [item.identifier for item in scene.cycles.bl_rna.properties["denoiser"].enum_items]
+    if "OPENIMAGEDENOISE" in denoiser_items:
+        scene.cycles.use_denoising = True
+        scene.cycles.denoiser = "OPENIMAGEDENOISE"
+    else:
+        scene.cycles.use_denoising = bool(getattr(bpy.app.build_options, "cycles_openimagedenoise", False))
 
 
 def configure_render(scene, width: int, height: int, fps: int, samples: int, engine_choice: str) -> None:
-    gpu_backend = enable_gpu_if_available()
-
     scene.render.resolution_x = width
     scene.render.resolution_y = height
     scene.render.fps = fps
@@ -405,16 +429,7 @@ def configure_render(scene, width: int, height: int, fps: int, samples: int, eng
     except Exception:
         pass
 
-    if engine_choice == "cycles":
-        scene.render.engine = "CYCLES"
-        scene.cycles.device = "GPU" if gpu_backend != "CPU" else "CPU"
-        scene.cycles.samples = samples
-        scene.cycles.max_bounces = 4
-        scene.cycles.use_adaptive_sampling = True
-        scene.cycles.adaptive_threshold = 0.03
-        scene.cycles.use_denoising = bool(getattr(bpy.app.build_options, "cycles_openimagedenoise", False))
-    else:
-        # Never BLENDER_WORKBENCH: always BLENDER_EEVEE (or BLENDER_EEVEE_NEXT in Blender 4.2+)
+    if engine_choice == "eevee":
         try:
             scene.render.engine = "BLENDER_EEVEE"
         except Exception:
@@ -433,6 +448,8 @@ def configure_render(scene, width: int, height: int, fps: int, samples: int, eng
             ee.bloom_intensity = 0.045
             ee.bloom_threshold = 1.05
             ee.bloom_radius = 5.5
+    else:
+        configure_cycles_cuda(scene, samples)
 
 
 def resolve_scene(scenes: list[dict], selector: str) -> dict:
@@ -460,7 +477,7 @@ def resolve_card_path(sc: dict, cards_dir: str) -> str:
 def render_single_scene(sc: dict, data: dict, timeline: dict, args) -> str:
     chunk_mp4 = os.path.join(args.out_dir, sc["chunk_filename"])
     if args.skip_existing and os.path.exists(chunk_mp4) and os.path.getsize(chunk_mp4) > 10240:
-        print(f"Skipping existing {sc['chunk_filename']} -> {chunk_mp4}")
+        print(f"Skipping existing {sc['chunk_filename']} -> {chunk_mp4}", flush=True)
         return chunk_mp4
 
     cards_dir = os.path.join(SCRIPT_DIR, "assets", "cards")
@@ -480,7 +497,12 @@ def render_single_scene(sc: dict, data: dict, timeline: dict, args) -> str:
     start_sec = float(sc["start_sec"])
     dur_sec = float(sc["duration_sec"])
     target_frames = int(round(dur_sec * fps))
-    num_frames = target_frames if int(args.chunk_frames) <= 0 else min(target_frames, int(args.chunk_frames))
+    if int(args.chunk_frames) > 0:
+        num_frames = min(target_frames, int(args.chunk_frames))
+    else:
+        # Short 2-to-3s seamless character loops (48 frames for A-Z, 72 frames for intro/finale)
+        num_frames = 72 if sc["scene_key"] in ("intro", "finale") else 48
+        num_frames = min(target_frames, num_frames)
     if args.max_frames > 0:
         num_frames = min(num_frames, args.max_frames)
 
@@ -543,6 +565,8 @@ def render_single_scene(sc: dict, data: dict, timeline: dict, args) -> str:
 
     pop_beat_frame = 2
     pop_scale_frames = 10
+    intro_frames = min(12, max(4, num_frames // 4))
+    loop_len = max(1, num_frames - intro_frames)
 
     if args.preview_frame > 0:
         frame_indices = [args.preview_frame]
@@ -551,16 +575,17 @@ def render_single_scene(sc: dict, data: dict, timeline: dict, args) -> str:
 
     for lf in frame_indices:
         t = (lf - 1) / float(fps)
-        phase = 2.0 * math.pi * beat_hz * t
-        prog = min(1.0, (lf - 1) / float(max(1, min(28, num_frames - 1))))
+        # Periodic phase over loop_len starting at 0 on lf == intro_frames + 1 for a seamless loop
+        phase = 2.0 * math.pi * ((lf - intro_frames - 1) / float(loop_len))
+        prog = min(1.0, (lf - 1) / float(max(1, intro_frames - 1)))
 
-        gf_tl = global_start_tl + int(round(((lf - 1) / float(max(1, target_frames - 1))) * max(1, global_end_tl - global_start_tl - 1)))
+        gf_tl = global_start_tl + int(round(((lf - 1) / float(max(1, num_frames - 1))) * max(1, global_end_tl - global_start_tl - 1)))
 
         # 1) Smooth Camera Blocking (always keeps Magic Board card + letter + full characters cleanly framed)
         cam_mode = sc["cam"]
         s_blend = prog * prog * (3.0 - 2.0 * prog)
         if cam_mode == "wide_classroom":
-            cam_loc = Vector((0.0, -5.35 + 0.25 * math.sin(phase * 0.25), 1.54))
+            cam_loc = Vector((0.0, -5.35 + 0.16 * math.sin(phase), 1.54))
             cam_tgt = Vector((0.0, 0.45, 1.24))
         elif cam_mode == "wide_pullback":
             cam_loc = Vector((0.0, -4.85 - 0.65 * s_blend, 1.44 + 0.14 * s_blend))
@@ -589,14 +614,14 @@ def render_single_scene(sc: dict, data: dict, timeline: dict, args) -> str:
             if "group_jump_wave" in anim_tag:
                 hop = abs(0.18 * math.sin(phase + idx * 0.35))
             elif "student_stomp_sync" in anim_tag and cid != "pop":
-                hop = abs(0.11 * math.sin(phase * 1.5))
+                hop = abs(0.11 * math.sin(phase * 2.0))
             elif "hen_hop_in_nest" in anim_tag and cid == "pip":
                 hop = abs(0.15 * math.sin(phase * 2.0))
             elif "gallop_bounce" in anim_tag and cid != "pop":
                 hop = abs(0.13 * math.sin(phase * 2.0 + idx * 0.3))
 
             rig["root"].location = Vector((bx, by, bz + hop))
-            rig["head"].rotation_euler = (math.radians(4.5 * math.sin(phase)), 0, math.radians(6.5 * math.cos(phase * 0.5)))
+            rig["head"].rotation_euler = (math.radians(4.5 * math.sin(phase)), 0, math.radians(6.5 * math.cos(phase)))
 
             # Playful leg bounce/march
             leg_sw = math.radians(16.0 * math.sin(phase + idx * 0.6))
@@ -650,8 +675,8 @@ def render_single_scene(sc: dict, data: dict, timeline: dict, args) -> str:
             pop_sc = 1.0 + 0.03 * math.sin(phase)
             pop_fwd = 0.36 + 0.04 * math.sin(phase)
 
-        bob_z = 0.045 * math.sin(phase * 0.5)
-        tilt_z = math.radians(3.5 * math.sin(phase * 0.5))
+        bob_z = 0.045 * math.sin(phase)
+        tilt_z = math.radians(3.5 * math.sin(phase))
 
         letter_obj.location = Vector((-1.02, 1.88 - pop_fwd, 1.66 + bob_z))
         letter_obj.scale = (pop_sc, pop_sc, pop_sc)
@@ -673,20 +698,22 @@ def render_single_scene(sc: dict, data: dict, timeline: dict, args) -> str:
             else:
                 sp.scale = (0.0, 0.0, 0.0)
 
-        # Finale falling 3D A-Z letters & confetti
+        # Finale falling 3D A-Z letters & confetti (periodic over loop_len)
         for fi in finale_items:
-            u_f = (lf - 1) / float(max(1, target_frames))
-            z_cur = fi["z0"] - (u_f * 9.6 * fi["speed"])
+            u_f = ((lf - intro_frames - 1) % loop_len) / float(loop_len)
+            z_cur = fi["z0"] - (u_f * 5.2)
             while z_cur < 0.15:
-                z_cur += 5.5
+                z_cur += 5.2
             fi["obj"].location = Vector((fi["x0"], fi["y0"], z_cur))
-            fi["obj"].rotation_euler = (math.pi / 2, 0.0, 4.0 * math.pi * u_f * (1 if fi["spin"] >= 0 else -1))
+            fi["obj"].rotation_euler = (math.pi / 2, 0.0, 2.0 * math.pi * u_f * (1 if fi["spin"] >= 0 else -1))
             bs = fi["base_scale"]
             fi["obj"].scale = (bs, bs, bs)
 
         frame_path = os.path.join(scene_frames_dir, f"frame_{lf:04d}.png")
         if args.skip_existing and os.path.exists(frame_path) and os.path.getsize(frame_path) > 10240:
+            print(f"[{sc['scene_key']}] frame {lf}/{num_frames} (cached)", flush=True)
             continue
+        print(f"[{sc['scene_key']}] rendering frame {lf}/{num_frames} -> {frame_path}", flush=True)
         scene.render.filepath = frame_path
         bpy.ops.render.render(write_still=True)
 
@@ -697,25 +724,14 @@ def render_single_scene(sc: dict, data: dict, timeline: dict, args) -> str:
         if os.path.exists(first_frame):
             os.makedirs(os.path.dirname(os.path.abspath(args.preview_out)), exist_ok=True)
             shutil.copyfile(first_frame, args.preview_out)
-            print(f"Saved preview frame -> {args.preview_out}")
+            print(f"Saved preview frame -> {args.preview_out}", flush=True)
         return args.preview_out
 
-    # Encode chunk MP4 from rendered frames + scene audio
+    # Encode the 2-3s (48-72 frame) clip seg_XX.mp4; assemble_video.py loops it to full scene audio length
     os.makedirs(args.out_dir, exist_ok=True)
-    scene_wav = os.path.join(args.audio_dir, f"scene_{sid:02d}.wav")
     seq_txt = os.path.join(scene_frames_dir, "frames_seq.txt")
     frame_dur = 1.0 / float(fps)
-
-    if num_frames >= target_frames:
-        seq_indices = list(range(1, target_frames + 1))
-    else:
-        intro_frames = min(14, max(6, num_frames // 2))
-        seq_indices = list(range(1, intro_frames + 1))
-        while len(seq_indices) < target_frames:
-            for k in range(intro_frames + 1, num_frames + 1):
-                seq_indices.append(k)
-                if len(seq_indices) >= target_frames:
-                    break
+    seq_indices = list(range(1, num_frames + 1))
 
     with open(seq_txt, "w", encoding="utf-8") as sf:
         for f_idx in seq_indices:
@@ -725,19 +741,20 @@ def render_single_scene(sc: dict, data: dict, timeline: dict, args) -> str:
         last_fp = os.path.abspath(os.path.join(scene_frames_dir, f"frame_{seq_indices[-1]:04d}.png"))
         sf.write(f"file '{last_fp}'\n")
 
-    ff_cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", seq_txt]
-    if os.path.exists(scene_wav):
-        ff_cmd.extend(["-i", scene_wav, "-c:a", "aac", "-b:a", "192k"])
-    ff_cmd.extend(["-vsync", "cfr", "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-shortest", chunk_mp4])
+    ff_cmd = [
+        "ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", seq_txt,
+        "-vsync", "cfr", "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
+        chunk_mp4,
+    ]
     subprocess.run(ff_cmd, check=True)
     shutil.rmtree(scene_frames_dir, ignore_errors=True)
-    print(f"Rendered {sc['chunk_filename']} ({num_frames} unique -> {len(seq_indices)} frames @ {fps}fps) -> {chunk_mp4}")
+    print(f"Rendered {sc['chunk_filename']} ({num_frames} unique frames @ {fps}fps) -> {chunk_mp4}", flush=True)
     return chunk_mp4
 
 
 def main() -> None:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
-    parser = argparse.ArgumentParser(description="1080p Blender EEVEE renderer for Pip & Pop A-Z.")
+    parser = argparse.ArgumentParser(description="1080p Blender CYCLES CUDA renderer for Pip & Pop A-Z.")
     parser.add_argument("--data", default=os.path.join(SCRIPT_DIR, "alphabet_data.json"))
     parser.add_argument("--timeline", default=os.path.join(SCRIPT_DIR, "output/audio/timeline.json"))
     parser.add_argument("--scene", required=True, help="Scene key: intro, A..Z, finale, 0..27, or all")
@@ -748,8 +765,8 @@ def main() -> None:
     parser.add_argument("--height", type=int, default=1080)
     parser.add_argument("--fps", type=int, default=24)
     parser.add_argument("--samples", type=int, default=16)
-    parser.add_argument("--chunk-frames", type=int, default=0, help="0 renders all frames for true 24fps lip-sync")
-    parser.add_argument("--engine", choices=["eevee", "cycles"], default="eevee")
+    parser.add_argument("--chunk-frames", type=int, default=0, help="0 uses 48 frames (2s) for A-Z and 72 frames (3s) for intro/finale")
+    parser.add_argument("--engine", choices=["cycles", "eevee"], default="cycles")
     parser.add_argument("--max-frames", type=int, default=0)
     parser.add_argument("--preview-frame", type=int, default=0, help="Render a single specific frame index (e.g. 18)")
     parser.add_argument("--preview-out", default="")

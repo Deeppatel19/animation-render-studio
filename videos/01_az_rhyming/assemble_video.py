@@ -121,42 +121,62 @@ def burn_chunk_captions(
     fps: int,
     bpm: float,
 ) -> None:
-    """Decode raw frames from src_mp4, composite Pillow captions + pulsing badge, encode dst_mp4."""
+    """Decode short 48-72 frame loop from src_mp4, loop to exact scene audio length, composite captions, encode dst_mp4."""
     os.makedirs(os.path.dirname(os.path.abspath(dst_mp4)), exist_ok=True)
     frame_bytes = W * H * 3
 
     dur_sec = float(scene["duration_sec"])
+    target_frames = max(1, int(round(dur_sec * fps)))
+
     dec = subprocess.Popen(
         [
             "ffmpeg", "-loglevel", "error", "-i", src_mp4,
-            "-vf", f"scale={W}:{H}:flags=lanczos,fps={fps}",
-            "-t", f"{dur_sec:.4f}",
+            "-vf", f"scale={W}:{H}:flags=lanczos",
             "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1",
         ],
         stdout=subprocess.PIPE,
     )
+    assert dec.stdout is not None
+    base_frames: list[bytes] = []
+    while True:
+        raw = dec.stdout.read(frame_bytes)
+        if not raw or len(raw) < frame_bytes:
+            break
+        base_frames.append(raw)
+    dec.stdout.close()
+    if dec.wait() != 0 or not base_frames:
+        raise RuntimeError(f"FFmpeg decode failed for {src_mp4}")
+
+    # Build frame index sequence: play intro frames once, then seamlessly loop remaining frames to match scene length
+    n_base = len(base_frames)
+    if n_base >= target_frames:
+        frame_seq = list(range(target_frames))
+    else:
+        intro_frames = min(12, max(4, n_base // 4))
+        frame_seq = list(range(intro_frames))
+        loop_span = max(1, n_base - intro_frames)
+        while len(frame_seq) < target_frames:
+            frame_seq.append(intro_frames + ((len(frame_seq) - intro_frames) % loop_span))
+
     enc = subprocess.Popen(
         [
             "ffmpeg", "-y", "-loglevel", "error",
             "-f", "rawvideo", "-vcodec", "rawvideo", "-pix_fmt", "rgb24",
             "-s", f"{W}x{H}", "-r", str(fps), "-i", "pipe:0",
             "-t", f"{dur_sec:.4f}",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p",
             dst_mp4,
         ],
         stdin=subprocess.PIPE,
     )
+    assert enc.stdin is not None
 
-    assert dec.stdout is not None and enc.stdin is not None
-    beat_frames = (60.0 / bpm) * fps  # 12 frames per beat at 120 BPM, 24fps
-    lf = 1
-    while True:
-        raw = dec.stdout.read(frame_bytes)
-        if not raw or len(raw) < frame_bytes:
-            break
-        canvas = Image.frombytes("RGB", (W, H), raw).convert("RGBA")
+    beat_frames = (60.0 / bpm) * fps
+    for lf_idx, src_idx in enumerate(frame_seq):
+        lf = lf_idx + 1
+        canvas = Image.frombytes("RGB", (W, H), base_frames[src_idx]).convert("RGBA")
 
-        # Gentle 2-beat scale pulse when Pop taps the board (frames 16 .. 16 + 2*beat_frames)
+        # Gentle 2-beat scale pulse when Pop taps the board
         pulse_scale = 1.0
         tap_start = 16
         pulse_len = int(round(2.0 * beat_frames))
@@ -175,7 +195,7 @@ def burn_chunk_captions(
         canvas.alpha_composite(badge, dest=(bx, by))
 
         # Two-tier Rainbow Bubble Captions
-        local_sec = (lf - 1) / float(fps)
+        local_sec = lf_idx / float(fps)
         for idx, ph in enumerate(scene_phrases):
             if ph["local_start_sec"] <= local_sec <= ph["local_end_sec"] + 0.10:
                 asset = phrase_assets[idx]
@@ -188,12 +208,11 @@ def burn_chunk_captions(
                 break
 
         enc.stdin.write(canvas.convert("RGB").tobytes())
-        lf += 1
 
-    dec.stdout.close()
     enc.stdin.close()
-    if dec.wait() != 0 or enc.wait() != 0:
-        raise RuntimeError(f"FFmpeg pipe failed while captioning {src_mp4}")
+    del base_frames
+    if enc.wait() != 0:
+        raise RuntimeError(f"FFmpeg encode failed while captioning {src_mp4}")
 
 
 def verify_with_ffprobe(mp4_path: str) -> dict:
@@ -285,7 +304,7 @@ def main() -> None:
         futs = [pool.submit(burn_chunk_captions, *job) for job in jobs]
         for fut, job in zip(futs, jobs):
             fut.result()
-            print(f"Burned captions/HUD -> {job[1]}")
+            print(f"Burned captions/HUD -> {job[1]}", flush=True)
 
     os.makedirs(args.cap_dir, exist_ok=True)
     concat_txt = os.path.join(args.cap_dir, "concat_list.txt")
